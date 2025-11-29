@@ -1,0 +1,228 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: url('../images/weath.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #fff;
+}
+
+/* Overlay for readability */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.45);
+  z-index: -1;
+}
+
+/* Navigation */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  background: rgba(0, 0, 0, 0.5);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav .logo {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+nav .nav-links a {
+  color: white;
+  margin-left: 30px;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+nav .nav-links a:hover,
+nav .nav-links a.active {
+  color: #00aaff;
+}
+
+nav .nav-links a.active::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: #00aaff;
+  bottom: -5px;
+  left: 0;
+  border-radius: 2px;
+}
+
+/* Hero Section */
+.hero {
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.hero h1 {
+  font-size: 55px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+}
+
+.hero p {
+  font-size: 20px;
+  margin-bottom: 30px;
+  max-width: 700px;
+  text-shadow: 1px 1px 8px rgba(0,0,0,0.6);
+}
+
+.cta-btn {
+  padding: 15px 40px;
+  background: #00aaff;
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+  font-size: 18px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.cta-btn:hover {
+  background: #0085cc;
+  transform: translateY(-2px);
+}
+
+/* Highlights Section */
+.highlights {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 50px 20px;
+  flex-wrap: wrap;
+}
+
+.highlight-card {
+  background: rgba(0,0,0,0.6);
+  padding: 25px;
+  border-radius: 12px;
+  max-width: 300px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  transition: all 0.3s ease;
+}
+
+.highlight-card h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+  color: #00aaff;
+}
+
+.highlight-card p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.highlight-card:hover {
+  transform: translateY(-5px);
+  background: rgba(0,0,0,0.75);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .hero p {
+    font-size: 18px;
+  }
+
+  .highlights {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* Mobile Responsive - Hamburger Menu */
+@media (max-width: 768px) {
+  /* Hamburger icon */
+  .hamburger {
+    display: flex; /* show on mobile */
+    flex-direction: column; /* bars stacked */
+    cursor: pointer;
+    gap: 5px;
+    z-index: 15; /* above overlay */
+  }
+
+  .hamburger div {
+    width: 25px;
+    height: 3px;
+    background: white;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  /* Hamburger toggle animation */
+  .hamburger.toggle div:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+  .hamburger.toggle div:nth-child(2) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+  .hamburger.toggle div:nth-child(3) {
+    opacity: 0;
+  }
+
+  /* Mobile nav links */
+  .nav-links {
+    position: fixed;
+    top: 60px;
+    right: -220px; /* hidden initially */
+    width: 200px;
+    height: auto;
+    background: rgba(0,0,0,0.95);
+    display: flex;
+    flex-direction: column; /* stack links vertically */
+    align-items: center;
+    justify-content: flex-start;
+    padding: 20px 0;
+    gap: 20px;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.7);
+    transition: right 0.3s ease;
+    z-index: 14; /* above overlay */
+  }
+
+  .nav-links.active {
+    right: 2px; /* slide in menu */
+  }
+
+  .nav-links a {
+    color: white;
+    font-size: 18px;
+    font-weight: 500;
+    text-decoration: none;
+    display: block; /* vertical stacking */
+    width: 100%;
+    text-align: center;
+  }
+
+  .nav-links a:hover {
+    opacity: 0.7;
+  }
+}

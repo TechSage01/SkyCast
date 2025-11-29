@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyCast - Sign Up</title>
+  <link rel="stylesheet" href="../otherpages.css/signup.css" />
+  <link rel="shortcut icon" href="../images/weather logo.png" type="image/x-icon">
+</head>
+<body>
+
+  <div class="auth-container">
+    <h2>Create Account</h2>
+
+    <div id="error-box" class="hidden">
+      <p id="error-text"></p>
+      <span id="close-error">Close</span>
+    </div>
+
+    <form id="signupForm">
+      <!-- <label for="username">Username</label> -->
+      <input type="text" id="username" name="username" placeholder="Enter your username" required />
+
+      <!-- <label for="email">Email</label> -->
+      <input type="email" id="email" name="email" placeholder="Enter your email" required />
+
+      <!-- <label for="password">Password</label> -->
+      <input type="password" id="password" name="password" placeholder="Enter password" required />
+
+      <!-- <label for="confirmPassword">Confirm Password</label> -->
+      <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm password" required />
+
+      <button type="submit" id="submit">Sign Up</button>
+
+      <p>Already have an account? <a href="./login.html">Login</a></p>
+    </form>
+  </div>
+
+</body>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+  import{ getAuth,
+    createUserWithEmailAndPassword,
+    updateProfile,
+    sendEmailVerification
+    } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+  
+  const firebaseConfig = {
+    apiKey: "AIzaSyDg9aObjjV_K7HMY7AZKh1NaLLf9i5b-KM",
+    authDomain: "skycast-7a49c.firebaseapp.com",
+    projectId: "skycast-7a49c",
+    storageBucket: "skycast-7a49c.firebasestorage.app",
+    messagingSenderId: "1049784052046",
+    appId: "1:1049784052046:web:0153071cbc7225a883561f"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  const signupForm = document.getElementById('signupForm');
+  const errorBox = document.getElementById("error-box");
+  const errorText = document.getElementById("error-text");
+  const closeError = document.getElementById("close-error");
+
+function showError(message) {
+errorText.textContent = message;
+errorBox.classList.remove("hidden");
+}
+closeError.addEventListener("click", () => {
+  errorBox.classList.add("hidden");
+});
+signupForm.addEventListener("submit", async (e) => {
+    e.preventDefault(e);
+    const username = document.getElementById('username').value;
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    if (!username || !email || !password || !confirmPassword) {
+      showError("All fields are required.");
+      return;
+    }
+    if (password !== confirmPassword) {
+      showError("Passwords do not match.");
+      return;
+    }
+    const submitBtn = document.getElementById('submit');
+    submitBtn.style.cursor = "not-allowed"
+    submitBtn.style.backgroundColor = "gray"
+    submitBtn.textContent = "Signing In...";
+
+    try {
+        const credential = await createUserWithEmailAndPassword(auth, email, password);
+        await updateProfile(credential.user, {
+          displayName: username});
+        await sendEmailVerification(credential.user);
+        localStorage.setItem('SkyCastUsername', username);
+        alert(`✅Account created successfully! A verification email has been sent to ${email}. Please verify before logging in.`);
+        signupForm.reset();
+        window.location.href = "./login.html";
+    } catch (error) {
+        console.log(error);
+        showError(error.message);
+        
+    }
+
+}
+);
+</script>
+
+</html>

@@ -1,0 +1,2 @@
+- [ ] Update index.html: Set video src to "videos/sky.mp4" (placeholder, user can add video file)
+- [ ] Restyle style.css: Add weather-themed colors, gradients, improve layout for a polished weather app look

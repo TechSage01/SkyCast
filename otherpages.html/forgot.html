@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyCast - Forgot Password</title>
+  <link rel="stylesheet" href="../otherpages.css/login.css" />
+  <link rel="shortcut icon" href="../images/weather logo.png" type="image/x-icon">
+</head>
+<body>
+
+  <div class="auth-container">
+    <h2>Forgot Password</h2>
+
+    <!-- ERROR BOX -->
+    <div id="error-box" class="hidden">
+      <p id="error-text"></p>
+      <span id="close-error">Close</span>
+    </div>
+
+    <p>Enter your email below and we'll send you instructions to reset your password.</p>
+
+    <form id="forgotForm">
+      <input type="email" id="email" name="email" placeholder="Enter your email" required />
+
+      <!-- ADDED ID HERE -->
+     <button type="submit" id="resetBtn">Send Reset Link</button>
+
+      <p class="para">Remembered your password? <a href="./login.html">Login</a></p>
+    </form>
+  </div>
+
+</body>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+  import { getAuth, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+  const firebaseConfig = {
+      apiKey: "AIzaSyBb5SR7xj5ywVECkaRWEW4Bh0kHMj01WvQ",
+      authDomain: "novawallet-6e0cb.firebaseapp.com",
+      projectId: "novawallet-6e0cb",
+      storageBucket: "novawallet-6e0cb.firebasestorage.app",
+      messagingSenderId: "408070207218",
+      appId: "1:408070207218:web:aee6c3a06582964ab4026b",
+      measurementId: "G-1HPGP8X45H"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  const forgotForm = document.getElementById("forgotForm");
+  const errorBox = document.getElementById("error-box");
+  const errorText = document.getElementById("error-text");
+  const closeError = document.getElementById("close-error");
+  const resetBtn = document.getElementById("resetBtn");
+
+  function showError(message) {
+    errorText.textContent = message;
+    errorBox.classList.remove("hidden");
+  }
+
+  closeError.addEventListener("click", () => {
+    errorBox.classList.add("hidden");
+  });
+
+  forgotForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("email").value.trim();
+    if (!email) {
+      showError("Please enter your email address.");
+      forgotForm.reset();
+    }
+
+    // Disable button during request
+    resetBtn.style.cursor = "not-allowed";
+    resetBtn.style.backgroundColor = "gray";
+    resetBtn.textContent = "Sending...";
+
+    try {
+      await sendPasswordResetEmail(auth, email);
+      showError("A password reset link has been sent to your email!");
+      
+    } catch (error) {
+      console.log(error);
+      showError(error.message);
+    }
+
+    // Re-enable button
+    resetBtn.style.cursor = "pointer";
+    resetBtn.style.backgroundColor = "";
+    resetBtn.textContent = "Send Reset Link";
+    // forgotForm.reset();
+  });
+</script>
+
+</html>

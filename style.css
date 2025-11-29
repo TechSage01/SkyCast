@@ -1,0 +1,225 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body{
+    background: url(./images/weath.jpg);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #fff;
+}
+/* Background video */
+#bgVideo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+/* Dark overlay to make text readable */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: -1;
+}
+
+/* Navigation */
+nav {
+  width: 100%;
+  padding: 20px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  position: relative;
+  z-index: 10;
+}
+
+nav .logo {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+nav .nav-links a {
+  color: white;
+  margin-left: 30px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: opacity 0.3s;
+}
+
+nav .nav-links a:hover {
+  opacity: 0.7;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  /* Hamburger */
+  .hamburger {
+    display: flex; /* show on mobile */
+    flex-direction: column; /* bars stacked */
+    cursor: pointer;
+    gap: 5px;
+    z-index: 11;
+  }
+
+  .hamburger div {
+    width: 25px;
+    height: 3px;
+    background: white;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  /* Hamburger toggle animation */
+  .hamburger.toggle div:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+  .hamburger.toggle div:nth-child(2) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+  .hamburger.toggle div:nth-child(3) {
+    opacity: 0;
+  }
+
+  /* Mobile menu */
+  .nav-links {
+    position: fixed;
+    top: 60px;
+    right: -220px; /* hidden initially */
+    width: 200px;
+    height: auto;
+    background: rgba(0,0,0,0.95);
+    display: flex;
+    flex-direction: column; /* stack links vertically */
+    align-items: center;
+    justify-content: flex-start; /* start from top */
+    padding: 20px 0;
+    gap: 20px; /* spacing between links */
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.7);
+    transition: right 0.3s ease;
+    z-index: 10;
+  }
+
+  .nav-links.active {
+    right: 2px; /* slide in menu */
+  }
+
+  .nav-links a {
+    color: white;
+    font-size: 18px;
+    font-weight: 500;
+    text-decoration: none;
+    display: block; /* ensures vertical stacking */
+    width: 100%;
+    text-align: center;
+  }
+
+  .nav-links a:hover {
+    opacity: 0.7;
+  }
+}
+
+
+
+/* Hero section */
+.hero {
+  height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  padding: 0 20px;
+}
+
+.hero h1 {
+  font-size: 50px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 20px;
+  margin-bottom: 30px;
+  max-width: 600px;
+}
+
+.cta-btn {
+  padding: 15px 40px;
+  background: #00aaff;
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+  font-size: 18px;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.cta-btn:hover {
+  background: #0085cc;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 35px;
+  }
+}
+
+/* Highlights / Features Section */
+.highlights, .features-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 50px 20px;
+}
+
+.highlight-card, .feature-card {
+  background: #ffffff33;
+  color: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  max-width: 300px;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+.highlight-card h3, .feature-card h3 {
+  margin-bottom: 10px;
+  font-size: 22px;
+}
+
+.highlight-card p, .feature-card p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Active nav link */
+.nav-links a.active {
+  border-bottom: 2px solid #00aaff;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .highlights, .features-list {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyCast - Weather App</title>
+  <link rel="stylesheet" href="./style.css"/>
+  <link rel="shortcut icon" href="./images/weather logo.png" type="image/x-icon">
+</head>
+<body>
+
+  <!-- Background Video -->
+  <!-- <video autoplay muted loop id="bgVideo">
+    <source src="https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4 type="video/mp4" />
+  </video> -->
+
+  <!-- Overlay -->
+  <div class="overlay"></div>
+
+  <!-- Navigation -->
+
+  <nav>
+  <h2 class="logo">SkyCast</h2>
+
+  <!-- Hamburger -->
+  <div class="hamburger" id="hamburger">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+
+  <div class="nav-links" id="navLinks">
+    <a href="./otherpages.html/home.html">Home</a>
+    <a href="./otherpages.html/features.html">Features</a>
+    <a href="./otherpages.html/login.html">Login</a>
+    <a href="./otherpages.html/signup.html">Sign Up</a>
+  </div>
+</nav>
+
+
+  <!-- Hero Section -->
+  <section class="hero">
+    
+    <h1>Check The Weather Anywhere, Anytime</h1>
+    <p>Your personal weather companion with real-time data & forecasts.</p>
+
+    <a href="./otherpages.html/signup.html" class="cta-btn">Get Started</a>
+  </section>
+
+</body>
+<script>
+    const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+
+hamburger.addEventListener('click', () => {
+  navLinks.classList.toggle('active'); // slide menu
+  hamburger.classList.toggle('toggle'); // hamburger animation
+});
+
+// Close menu when a link is clicked
+const links = navLinks.querySelectorAll('a');
+links.forEach(link => {
+  link.addEventListener('click', () => {
+    if (navLinks.classList.contains('active')) {
+      navLinks.classList.remove('active');
+      hamburger.classList.remove('toggle');
+    }
+  });
+});
+
+
+  </script>
+</html>

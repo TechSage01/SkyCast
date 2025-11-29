@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyCast - Login</title>
+  <link rel="stylesheet" href="../otherpages.css/login.css" />
+  <link rel="shortcut icon" href="../images/weather logo.png" type="image/x-icon">
+</head>
+<body>
+
+  <div class="auth-container">
+    <h2>Login</h2>
+
+    <div id="error-box" class="hidden">
+      <p id="error-text"></p>
+      <span id="close-error">Close</span>
+    </div>
+
+    <form id="loginForm">
+      <!-- <label for="email">Email</label> -->
+      <input type="email" id="email" name="email" placeholder="Enter your email" required />
+
+      <!-- <label for="password">Password</label> -->
+      <input type="password" id="password" name="password" placeholder="Enter your password" required />
+
+      <button type="submit" id="submit">Login</button>
+
+      <p class="para">Don't have an account? <a href="./signup.html">Sign Up</a></p>
+      <p class="para-1">Forgotten Password? <a href="./forgot.html">Reset Here</a></p>
+    </form>
+  </div>
+</body>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+  import{ getAuth,
+    signInWithEmailAndPassword,
+    } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+  
+const firebaseConfig = {
+    apiKey: "AIzaSyDg9aObjjV_K7HMY7AZKh1NaLLf9i5b-KM",
+    authDomain: "skycast-7a49c.firebaseapp.com",
+    projectId: "skycast-7a49c",
+    storageBucket: "skycast-7a49c.firebasestorage.app",
+    messagingSenderId: "1049784052046",
+    appId: "1:1049784052046:web:0153071cbc7225a883561f"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const loginForm = document.getElementById('loginForm');
+const errorBox = document.getElementById("error-box");
+const errorText = document.getElementById("error-text");
+const closeError = document.getElementById("close-error");
+
+function showError(message) {
+errorText.textContent = message;
+errorBox.classList.remove("hidden");
+}
+closeError.addEventListener("click", () => {
+  errorBox.classList.add("hidden");
+});
+loginForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    if (!email || !password) {
+      showError("All fields are required.");
+      return;
+    }
+
+    if (!email.includes('@')) {
+      showError("Please enter a valid email address.");
+      return;
+    }
+
+    if (password.length < 6) {
+      showError("Password should be at least 6 characters long.");
+      return;
+    }
+
+    const submitBtn = document.getElementById('submit');
+    submitBtn.style.cursor = "not-allowed"
+    submitBtn.textContent = "Logging In...";
+    // submitBtn.style.backgroundColor = "gray"
+
+    try {
+        const credential = await signInWithEmailAndPassword(auth, email, password);
+
+  // ✅ Check if email is verified
+  if (!credential.user.emailVerified) {
+    showError("Please verify your email before logging in. Check your inbox!");
+    return;
+  }
+
+  // ✅ Save displayName from Firebase
+  localStorage.setItem("SkyCastUsername", credential.user.displayName || "User");
+
+  alert("✅Login successful!");
+  loginForm.reset();
+  window.location.href = "./dashboard.html";
+
+    } catch (error) {
+        console.log(error);
+        showError(error.message);
+        submitBtn.style.cursor = "pointer"
+        submitBtn.style.backgroundColor = "#3498db"
+        
+    }
+})
+
+</script>
+</html>

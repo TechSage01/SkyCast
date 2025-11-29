@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyCast - Features</title>
+  <link rel="stylesheet" href="../otherpages.css/features.css" />
+  <link rel="shortcut icon" href="../images/weather logo.png" type="image/x-icon">
+</head>
+<body>
+
+  <!-- Navigation -->
+ <nav>
+  <h2 class="logo">SkyCast</h2>
+  
+  <!-- Hamburger -->
+  <div class="hamburger" id="hamburger">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+
+  <div class="nav-links" id="navLinks">
+    <a href="./home.html">Home</a>
+    <a href="./features.html"  class="active">Features</a>
+    <a href="./login.html">Login</a>
+    <a href="./signup.html">Sign Up</a>
+  </div>
+</nav>
+
+
+  <!-- Features Hero -->
+  <section class="hero">
+    <h1>SkyCast Features</h1>
+    <p>Everything you need to stay ahead of the weather, all in one app.</p>
+  </section>
+
+  <!-- Features List -->
+  <section class="features-list">
+    <div class="feature-card">
+      <h3>Global Coverage</h3>
+      <p>Search any city around the world and get accurate weather data.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Favorites List</h3>
+      <p>Save frequently checked cities and view them instantly on login.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Live Updates</h3>
+      <p>Weather information refreshes in real-time for accurate predictions.</p>
+    </div>
+    <div class="feature-card">
+      <h3>User Profile</h3>
+      <p>Upload your profile picture, set your username, and personalize your dashboard.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Responsive Design</h3>
+      <p>Works perfectly on mobile, tablet, and desktop devices.</p>
+    </div>
+  </section>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+
+hamburger.addEventListener('click', () => {
+  navLinks.classList.toggle('active'); // slide menu
+  hamburger.classList.toggle('toggle'); // hamburger animation
+});
+
+// Close menu on link click
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('active');
+    hamburger.classList.remove('toggle');
+  });
+});
+
+
+  </script>
+</body>
+</html>

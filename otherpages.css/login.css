@@ -1,0 +1,143 @@
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: url('../images/weath.jpg') no-repeat center center fixed;
+  background-size: cover;
+  font-family: "Poppins", sans-serif;
+  color: #fff;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  z-index: -1;
+}
+
+.auth-container {
+  background: rgba(0,0,0,0.75);
+  padding: 40px 30px;
+  border-radius: 12px;
+  max-width: 300px;
+  width: 100%;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+  text-align: center;
+}
+
+.auth-container h2 {
+  margin-bottom: 25px;
+  color: #00aaff;
+}
+
+.auth-container form {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-container label {
+  margin: 10px 0 5px;
+  text-align: left;
+}
+
+.auth-container input {
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+.auth-container button {
+  padding: 12px;
+  background: #00aaff;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.auth-container button:hover {
+  background: #0085cc;
+}
+
+.para {
+  padding-top: 10px;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.para a {
+  color: #00aaff;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.para a:hover {
+  opacity: 0.7;
+}
+.para-1 {
+    /* padding-top: 5px; */
+    font-size: 14px;
+}
+.para-1 a {
+  color: #00aaff;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.para-1 a:hover {
+  opacity: 0.7;
+}
+/* Mobile */
+@media(max-width: 500px) {
+  .auth-container {
+    padding: 30px 20px;
+  }
+}
+
+#error-box {
+  width: 90%;
+  margin: 0 auto 20px auto; /* Center horizontally */
+  background: rgba(0, 0, 0, 0.388);
+  color: white;
+  border-left: 4px solid black;
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 14px;
+  animation: fadeIn 0.3s ease-in-out;
+  text-align: left;
+  position: relative;
+}
+
+/* Close text at bottom-left */
+#close-error {
+  display: block;
+  margin-top: 10px;
+  font-size: 16px;
+  color: #00aaff;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: right;
+}
+#close-error:hover {
+  text-decoration: underline;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}

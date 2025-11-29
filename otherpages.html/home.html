@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyCast - Home</title>
+  <link rel="stylesheet" href="../otherpages.css/home.css" />
+  <link rel="shortcut icon" href="../images/weather logo.png" type="image/x-icon">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <h2 class="logo">SkyCast</h2>
+
+    <!-- Hamburger icon -->
+    <div class="hamburger" id="hamburger">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+
+    <!-- Nav links -->
+    <div class="nav-links" id="navLinks">
+      <a href="./home.html" class="active">Home</a>
+      <a href="./features.html">Features</a>
+      <a href="./login.html">Login</a>
+      <a href="./signup.html">Sign Up</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Welcome to SkyCast</h1>
+    <p>Check real-time weather anywhere in the world and save your favorite locations.</p>
+    <a href="signup.html" class="cta-btn">Get Started</a>
+  </section>
+
+  <!-- Highlights Section -->
+  <section class="highlights">
+    <div class="highlight-card">
+      <h3>Real-Time Weather</h3>
+      <p>Get up-to-date temperature, humidity, wind speed, and weather conditions for any city.</p>
+    </div>
+    <div class="highlight-card">
+      <h3>Favorites</h3>
+      <p>Save your favorite cities and access them instantly.</p>
+    </div>
+    <div class="highlight-card">
+      <h3>Easy to Use</h3>
+      <p>Simple interface designed for everyone to get the weather in a glance.</p>
+    </div>
+  </section>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks'); // now matches HTML
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active'); // slide menu
+      hamburger.classList.toggle('toggle'); // animate hamburger
+    });
+
+    // Close menu when clicking a link
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        hamburger.classList.remove('toggle');
+      });
+    });
+  </script>
+
+</body>
+</html>
