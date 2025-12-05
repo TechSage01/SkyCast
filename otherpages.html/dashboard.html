@@ -1,12 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>>Welcome to Our User Dashboard</title>
-    <link rel="shortcut icon" href="../images/weather logo.png" type="image/x-icon">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyCast - Dashboard</title>
+  <link rel="stylesheet" href="../otherpages.css/dashboard.css">
+  <link rel="shortcut icon" href="../images/weather logo.png" type="image/x-icon">
 </head>
 <body>
-    
+
+  <!-- Overlay -->
+  <div class="overlay"></div>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <h2 class="logo">SkyCast</h2>
+
+    <!-- User Info -->
+    <div class="user-info">
+      <img src="" id="profileImage" class="user-img">
+      <span id="usernameDisplay">User</span>
+    </div>
+
+    <!-- Hamburger -->
+    <div class="hamburger" id="hamburger">
+      <div></div><div></div><div></div>
+    </div>
+
+    <!-- Navigation links -->
+    <div class="nav-links" id="navLinks">
+      <a href="#">Dashboard</a>
+      <a href="#">Settings</a>
+      <a href="#" id="logoutBtn">Logout</a>
+    </div>
+  </nav>
+
+  <!-- DASHBOARD MAIN -->
+  <section class="dashboard-container">
+
+    <!-- Search Bar -->
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search city...">
+      <button id="searchBtn">Search</button>
+    </div>
+
+    <!-- Weather Card -->
+    <div class="weather-card">
+      <h2 id="cityName">Search for a city</h2>
+      <img id="weatherIcon" src="" alt="">
+      <p id="temperature"></p>
+      <p id="condition"></p>
+      <p id="humidity"></p>
+      <p id="wind"></p>
+      <button id="addToFavBtn" class="fav-btn">Add to Favorites</button>
+    </div>
+
+    <!-- Favorites List -->
+    <div class="favorites-card">
+      <h3>Your Favorite Cities</h3>
+      <ul id="favoritesList"></ul>
+    </div>
+
+  </section>
+
+<script src="../otherpages.js/dashboard.js" type="module"></script>
 </body>
 </html>
